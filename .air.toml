@@ -1,0 +1,19 @@
+root = "."
+tmp_dir = ".air"
+
+[build]
+cmd = "go build -o ./.air/wallet ./cmd/wallet"
+entrypoint = ["./.air/wallet"]
+include_ext = ["go"]
+include_file = ["go.mod", "go.sum"]
+exclude_dir = [".air", ".git", ".openidea", "bin", "vendor"]
+exclude_regex = ["_test\\.go$"]
+delay = 300
+stop_on_error = true
+
+[build.windows]
+cmd = "go build -o ./.air/wallet.exe ./cmd/wallet"
+entrypoint = [".air\\wallet.exe"]
+
+[misc]
+clean_on_exit = true
